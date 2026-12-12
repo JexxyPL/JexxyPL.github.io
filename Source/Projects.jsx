@@ -1,5 +1,3 @@
-import "./App.css";
-import "./Projects.css";
 
 const projekty = [
     {
@@ -27,8 +25,9 @@ const projekty = [
 
 function Projects() {
     return (
-        <div className="app-content">
-            <h1 className="sekcja-naglowekwkszy">{"</ My Projects / >"}</h1>
+        <main className="page">
+            <h1>My projects</h1>
+            <p className="prompt" translate="no"><b>jexxy@server</b>:~$ <span>ls ~/projects</span></p>
             <section className="projekty-siatka" translate="no" lang="zxx">
                 {projekty.map(({ id, href, img, tytul, technologie }) => (
                     <a
@@ -36,7 +35,7 @@ function Projects() {
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="project">
+                        className="card project">
                         <div className="projekt-podglad">
                             <img src={img} alt={tytul} />
                             <div className="projekt-strzalka">
@@ -59,7 +58,7 @@ function Projects() {
                     </a>
                 ))}
             </section>
-        </div>
+        </main>
     );
 }
 

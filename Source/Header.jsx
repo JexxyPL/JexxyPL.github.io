@@ -1,5 +1,4 @@
 import { NavLink } from "react-router-dom";
-import "./Header.css";
 
 function Header() {
     return (
@@ -20,25 +19,14 @@ function Header() {
             <section className="right">
                 <nav translate="no" lang="zxx">
                     <NavLink
-                        className={({ isActive }) =>
-                            `nag${isActive ? " aktywny" : ""}`
-                        }
+                        className="nag"
                         to="/">
                         About Me
                     </NavLink>
                     <NavLink
-                        className={({ isActive }) =>
-                            `nag${isActive ? " aktywny" : ""}`
-                        }
+                        className="nag"
                         to="/projects">
                         Projects
-                    </NavLink>
-                    <NavLink
-                        className={({ isActive }) =>
-                            `nag${isActive ? " aktywny" : ""}`
-                        }
-                        to="/skills">
-                        Skills
                     </NavLink>
                 </nav>
             </section>

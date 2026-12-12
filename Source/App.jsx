@@ -1,4 +1,3 @@
-import "./App.css";
 import { useState, useEffect } from "react";
 import { Github, Youtube, Gamepad2 } from "lucide-react";
 
@@ -36,78 +35,32 @@ const TypingText = ({ words, speed = 150, pause = 1000 }) => {
     );
 };
 
+import Skills from "./Skills.jsx";
+
+const about = [
+    ["role", "I'm a young server administrator focused on managing and maintaining servers and networks."],
+    ["study", "I study Computer and Electronics Technology, and write random scripts as a hobby."],
+    ["likes", "I love Linux and open source. I enjoy programming, even though I'm still getting better at it."],
+    ["note", "I'm still in school, so projects can take a while, but I always give them my best."],
+];
+
+const Prompt = ({ cmd }) => (
+    <p className="prompt" translate="no">
+        <b>jexxy@server</b>:~$ <span>{cmd}</span>
+    </p>
+);
+
 function App() {
     return (
-        <div className="app-content">
-            <div className="hero-wrapper">
-                <section className="profile">
-                    <div className="profil-dekoracja" />
-                    <a
-                        href="https://github.com/JexxyPL"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        <img
-                            src="https://avatars.githubusercontent.com/u/164803938"
-                            alt="JexxyPL GitHub avatar"
-                        />
-                    </a>
-                </section>
-
-                <div className="hero-tekst">
-                    <h1 className="introduce" translate="no" lang="zxx">
-                        I'm a{" "}
-                        <span className="highlight">
-                            <TypingText
-                                words={[
-                                    "Server Administrator",
-                                    "Technician",
-                                    "Linux guy",
-                                ]}
-                            />
-                        </span>
+        <main className="page">
+            <div className="hero">
+                <div>
+                    <h1 translate="no" lang="zxx">
+                        I'm a<br />
+                        <TypingText words={["Server Administrator", "Technician", "Linux guy"]} />
                     </h1>
-                    <p className="introduce-sub">
-                        Server administrator · Student · Open-source enthusiast
-                    </p>
-
-                    <section
-                        className="about-sekcja"
-                        style={{ marginTop: "clamp(1.5rem, 2.5vh, 2.5rem)" }}>
-                        <p className="sekcja-naglowek">{"</ About Me / >"}</p>
-                        <div className="o-mnie-siatka">
-                            <div className="o-mnie-kafelek">
-                                <span className="kafelek-ikona">🖥️</span>
-                                <p>
-                                    Young server administrator specializing in
-                                    network and server management & maintenance.
-                                </p>
-                            </div>
-                            <div className="o-mnie-kafelek">
-                                <span className="kafelek-ikona">🎓</span>
-                                <p>
-                                    Studying Computer & Electronics Technology,
-                                    doing random scripts I guess as a hobby on
-                                    the side.
-                                </p>
-                            </div>
-                            <div className="o-mnie-kafelek">
-                                <span className="kafelek-ikona">🐧</span>
-                                <p>
-                                    Linux and open-source enthusiast. I enjoy
-                                    programming — even if I'm not amazing at it
-                                    yet.
-                                </p>
-                            </div>
-                            <div className="o-mnie-kafelek">
-                                <span className="kafelek-ikona">⏳</span>
-                                <p>
-                                    Still in school, projects might take a bit
-                                    longer — but I always give it my best!
-                                </p>
-                            </div>
-                        </div>
-
-                        <section className="socials">
+                    <p className="lead">I look after servers and networks, and I'm still learning as I go.</p>
+                    <section className="socials">
                             <a
                                 href="https://github.com/JexxyPL"
                                 target="_blank"
@@ -133,10 +86,34 @@ function App() {
                                 <span>YouTube</span>
                             </a>
                         </section>
-                    </section>
                 </div>
+                <a className="profile" href="https://github.com/JexxyPL" target="_blank" rel="noopener noreferrer">
+                    <span className="frame" />
+                    <img className="avatar" src="https://avatars.githubusercontent.com/u/164803938" alt="JexxyPL GitHub avatar" />
+                </a>
             </div>
-        </div>
+            <section className="card terminal">
+                <div className="bar" translate="no" aria-hidden="true">
+                    <svg className="konsole" viewBox="0 0 16 16"><path d="M3 4l4 4-4 4M8 12h5" /></svg>
+                    <span>~ : Fish - Kitty</span>
+                    <svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" /></svg>
+                    <svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4" /></svg>
+                    <svg className="close" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" /><path d="M5 5l6 6M11 5l-6 6" /></svg>
+                </div>
+                <div className="body">
+                    <Prompt cmd="cat about.txt" />
+                    <dl>
+                        {about.map(([key, value]) => (
+                            <div key={key}>
+                                <dt translate="no">{key}</dt>
+                                <dd>{value}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </div>
+            </section>
+            <Skills />
+        </main>
     );
 }
 

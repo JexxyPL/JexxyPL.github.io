@@ -4,8 +4,6 @@ import jslogo from "./assets/js.png";
 import linuxlogo from "./assets/linux.png";
 import htmllogo from "./assets/html.png";
 import csslogo from "./assets/css.png";
-import "./App.css";
-import "./Skills.css";
 
 const umiejetnosci = [
     {
@@ -13,7 +11,7 @@ const umiejetnosci = [
         logo: htmllogo,
         nazwa: "HTML",
         poziom: "Professional",
-        klasa: "progresshtml",
+        procent: 90,
         link: "https://www.codecademy.com/learn/learn-html",
     },
     {
@@ -21,7 +19,7 @@ const umiejetnosci = [
         logo: csslogo,
         nazwa: "CSS",
         poziom: "Expert",
-        klasa: "progresscss",
+        procent: 75,
         link: "https://www.codecademy.com/learn/learn-css",
     },
     {
@@ -29,7 +27,7 @@ const umiejetnosci = [
         logo: jslogo,
         nazwa: "JavaScript",
         poziom: "Intermediate",
-        klasa: "progressjs",
+        procent: 52,
         link: "https://www.codecademy.com/learn/introduction-to-javascript",
     },
     {
@@ -37,7 +35,7 @@ const umiejetnosci = [
         logo: linuxlogo,
         nazwa: "Linux Server Administration",
         poziom: "Advanced",
-        klasa: "progresslinux",
+        procent: 70,
         link: "https://training.linuxfoundation.org/training/introduction-to-linux/",
     },
     {
@@ -45,7 +43,7 @@ const umiejetnosci = [
         logo: cpplogo,
         nazwa: "C++",
         poziom: "Intermediate",
-        klasa: "progresscpp",
+        procent: 40,
         link: "https://www.codecademy.com/learn/learn-c-plus-plus",
     },
     {
@@ -53,24 +51,25 @@ const umiejetnosci = [
         logo: cisco,
         nazwa: "Cisco Networking",
         poziom: "Advanced",
-        klasa: "progresscs",
+        procent: 64,
         link: "https://www.netacad.com/catalogs/learn",
     },
 ];
 
 function Skills() {
     return (
-        <div className="app-content">
-            <h1 className="sekcja-naglowekwkszy">{"</ My Skills / >"}</h1>
+        <section className="skills">
+            <h2>My skills</h2>
+            <p className="prompt" translate="no"><b>jexxy@server</b>:~$ <span>ls ~/skills</span></p>
             <section className="umiejetnosci-siatka" translate="no" lang="zxx">
                 {umiejetnosci.map(
-                    ({ id, logo, nazwa, poziom, klasa, link }) => (
+                    ({ id, logo, nazwa, poziom, procent, link }) => (
                         <a
                             key={id}
                             href={link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="skill">
+                            className="card skill">
                             <div className="skill-naglowek">
                                 <img className="lang" src={logo} alt={nazwa} />
                                 <h3>{nazwa}</h3>
@@ -79,13 +78,13 @@ function Skills() {
                                 </span>
                             </div>
                             <div className="progressbar">
-                                <div className={klasa}></div>
+                                <div style={{ width: `${procent}%` }} />
                             </div>
                         </a>
                     ),
                 )}
             </section>
-        </div>
+        </section>
     );
 }
 
